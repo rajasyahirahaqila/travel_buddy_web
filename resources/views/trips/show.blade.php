@@ -83,8 +83,8 @@ $cover = in_array($trip['cover'] ?? '', $covers) ? $trip['cover'] : 'sunset';
         class="px-4 py-2 rounded-lg bg-indigo-600 text-white text-sm hover:bg-indigo-700">Itinerary</a>
     <a href="{{ route('members.index', $trip['id']) }}"
         class="px-4 py-2 rounded-lg bg-indigo-600 text-white text-sm hover:bg-indigo-700">Members</a>
-    {{-- <a href="{{ route('expenses.index', $trip['id']) }}"
-    class="px-4 py-2 rounded-lg bg-indigo-600 text-white text-sm hover:bg-indigo-700">View expenses</a> --}}
+    <a href="{{ route('wallet', $trip['id']) }}"
+        class="px-4 py-2 rounded-lg bg-indigo-600 text-white text-sm hover:bg-indigo-700">View expenses</a>
 </div>
 @endif
 @endsection
