@@ -1,14 +1,26 @@
 <?php
 
 use Illuminate\Support\Facades\Route;
+use App\Http\Controllers\AuthController;
+use App\Http\Controllers\HomeController;
+use App\Http\Controllers\ProfileController;
+use App\Http\Controllers\AlertController;
 use App\Http\Controllers\TripController;
 use App\Http\Controllers\ItineraryController;
 use App\Http\Controllers\MemberController;
 use App\Http\Controllers\ExpenseController;
 
-Route::get('/', fn () => redirect()->route('trips.index'));
+Route::get('/', fn () => redirect()->route('login'));
 
-Route::view('/home', 'placeholder', ['title' => 'Home'])->name('home');
+Route::get('/login', [AuthController::class, 'showLogin'])->name('login');
+Route::post('/login', [AuthController::class, 'login'])->name('login.submit');
+
+Route::get('/register', [AuthController::class, 'showRegister'])->name('register');
+Route::post('/register', [AuthController::class, 'register'])->name('register.submit');
+
+Route::post('/logout', [AuthController::class, 'logout'])->name('logout');
+
+Route::get('/home', [HomeController::class, 'index'])->name('home');
 
 Route::get('/trips', [TripController::class, 'index'])->name('trips.index');
 Route::get('/trips/create', [TripController::class, 'create'])->name('trips.create');
@@ -36,6 +48,8 @@ Route::get('/trips/{tripId}/members', [MemberController::class, 'index'])->name(
 Route::post('/trips/{tripId}/members/invite', [MemberController::class, 'invite'])->name('members.invite');
 Route::delete('/trips/{tripId}/members/{memberId}', [MemberController::class, 'removeMember'])->name('members.remove');
     
-Route::view('/alerts', 'placeholder', ['title' => 'Alerts'])->name('alerts');
+Route::get('/alerts', [AlertController::class, 'index'])->name('alerts');
+Route::post('/alerts/invitations/respond', [AlertController::class, 'respondInvitation'])->name('alerts.invitations.respond');
 
-Route::view('/profile', 'placeholder', ['title' => 'Profile'])->name('profile');
+Route::get('/profile', [ProfileController::class, 'index'])->name('profile');
+Route::put('/profile', [ProfileController::class, 'update'])->name('profile.update');
