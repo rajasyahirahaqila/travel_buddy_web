@@ -26,4 +26,19 @@ class TripService
         $response->throw();
         return $response->json();
     }
+
+    public function createTrip(array $data): void
+    {
+        Http::acceptJson()->post("{$this->baseUrl}/trips", $data)->throw();
+    }
+
+    public function updateTrip(int $id, array $data): void
+    {
+        Http::acceptJson()->put("{$this->baseUrl}/trips/{$id}", $data)->throw();
+    }
+
+    public function deleteTrip(int $id): void
+    {
+        Http::acceptJson()->delete("{$this->baseUrl}/trips/{$id}")->throw();
+    }
 }

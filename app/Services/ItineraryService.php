@@ -21,4 +21,26 @@ class ItineraryService
         $response->throw();
         return $response->json();
     }
+
+    public function getOne(int $id): array
+    {
+        $response = Http::acceptJson()->get("{$this->baseUrl}/itineraries/{$id}");
+        $response->throw();
+        return $response->json();
+    }
+
+    public function create(array $data): void
+    {
+        Http::acceptJson()->post("{$this->baseUrl}/itineraries", $data)->throw();
+    }
+
+    public function update(int $id, array $data): void
+    {
+        Http::acceptJson()->put("{$this->baseUrl}/itineraries/{$id}", $data)->throw();
+    }
+
+    public function delete(int $id): void
+    {
+        Http::acceptJson()->delete("{$this->baseUrl}/itineraries/{$id}")->throw();
+    }
 }

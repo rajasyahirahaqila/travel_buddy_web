@@ -25,7 +25,7 @@
                 @endphp
                 @foreach ($items as $item)
                     <a href="{{ route($item['route']) }}"
-                       class="block px-3 py-2 rounded-lg text-sm font-medium
+                       class="block px-3 py-2 rounded-lg text-lg font-medium
                               {{ request()->routeIs($item['route'])
                                  ? 'bg-indigo-50 text-indigo-700'
                                  : 'text-slate-600 hover:bg-slate-100' }}">
